@@ -1,0 +1,1114 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Кинотеатр «Современник» — Инструкция и задания</title>
+  <style>
+    /* Базовые сбросы и переменные тёмной киношно-вампирской палитры */
+    :root {
+      --bg-page: #121016;
+      --bg-card: #1b1822;
+      --bg-card-inner: #14121a;
+      --border-subtle: #2e2938;
+      --gold-accent: #e8b878;
+      --gold-soft: rgba(232, 184, 120, 0.14);
+      --gold-border: rgba(232, 184, 120, 0.35);
+      --crimson-dark: #28141b;
+      --crimson-main: #8f222d;
+      --crimson-hover: #a82835;
+      --crimson-light: #d94e5d;
+      --crimson-soft: rgba(217, 78, 93, 0.18);
+      --text-main: #f3ede4;
+      --text-secondary: #ded6cc;
+      --text-muted: #a69e94;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.58;
+      -webkit-font-smoothing: antialiased;
+      padding: 20px 16px 56px;
+    }
+
+    .container {
+      max-width: 640px;
+      margin: 0 auto;
+    }
+
+    /* Шапка локации */
+    header {
+      text-align: center;
+      padding: 8px 0 24px;
+      border-bottom: 1px solid var(--border-subtle);
+      margin-bottom: 24px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--gold-soft);
+      color: var(--gold-accent);
+      border: 1px solid var(--gold-border);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      font-size: 26px;
+      font-weight: 800;
+      color: #ffffff;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      margin-bottom: 8px;
+    }
+
+    @media (min-width: 480px) {
+      h1 {
+        font-size: 34px;
+      }
+    }
+
+    .subtitle {
+      font-size: 16px;
+      font-weight: 500;
+      font-style: italic;
+      color: var(--gold-accent);
+      margin-bottom: 20px;
+    }
+
+    .intro-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 18px;
+      padding: 18px;
+      text-align: left;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+    }
+
+    .intro-box p {
+      font-size: 15px;
+      color: var(--text-secondary);
+      margin-bottom: 12px;
+      line-height: 1.62;
+    }
+
+    .intro-highlight {
+      background: var(--bg-card-inner);
+      border: 1px solid var(--border-subtle);
+      border-left: 3px solid var(--gold-accent);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 14.5px;
+      color: var(--text-main);
+      margin-bottom: 0 !important;
+    }
+
+    .intro-highlight strong {
+      color: var(--gold-accent);
+      font-weight: 700;
+    }
+
+    /* Карточки заданий */
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 20px;
+      padding: 20px;
+      margin-bottom: 22px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.32);
+    }
+
+    @media (min-width: 480px) {
+      .card {
+        padding: 24px;
+      }
+    }
+
+    .card-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .card-title {
+      font-size: 18px;
+      font-weight: 700;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      line-height: 1.3;
+    }
+
+    @media (min-width: 480px) {
+      .card-title {
+        font-size: 20px;
+      }
+    }
+
+    .tag-pill {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 4px 10px;
+      border-radius: 8px;
+      background: var(--gold-soft);
+      color: var(--gold-accent);
+      border: 1px solid var(--gold-border);
+    }
+
+    .tag-pill--crimson {
+      background: var(--crimson-main);
+      color: #ffffff;
+      border-color: rgba(217, 78, 93, 0.45);
+    }
+
+    /* Живые сюжетные связки между этапами */
+    .story-bridge {
+      background: var(--bg-card-inner);
+      border-left: 3px solid var(--gold-accent);
+      border-radius: 0 12px 12px 0;
+      padding: 13px 15px;
+      margin-bottom: 18px;
+      font-size: 14.5px;
+      color: #ece4da;
+      line-height: 1.6;
+    }
+
+    .story-bridge--crimson {
+      background: rgba(12, 10, 14, 0.62);
+      border-left-color: var(--crimson-light);
+      color: #f0e3e5;
+    }
+
+    .story-bridge-label {
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--gold-accent);
+      margin-bottom: 4px;
+    }
+
+    .story-bridge-label--crimson {
+      color: var(--crimson-light);
+    }
+
+    /* Нумерованные шаги */
+    .steps {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+    }
+
+    .steps li {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      font-size: 15px;
+      color: var(--text-secondary);
+    }
+
+    .step-num {
+      flex-shrink: 0;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--gold-soft);
+      color: var(--gold-accent);
+      border: 1px solid var(--gold-border);
+      font-size: 12px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 2px;
+    }
+
+    .step-num--crimson {
+      background: var(--crimson-soft);
+      color: var(--crimson-light);
+      border-color: rgba(217, 78, 93, 0.45);
+    }
+
+    .steps strong {
+      color: #ffffff;
+      font-weight: 600;
+    }
+
+    .steps .accent-gold {
+      color: var(--gold-accent);
+      font-weight: 600;
+    }
+
+    /* Вампирская карточка (Творческое №1) */
+    .card--vampire {
+      background: linear-gradient(180deg, var(--crimson-dark) 0%, var(--bg-card) 34%);
+      border-color: rgba(217, 78, 93, 0.45);
+      box-shadow: 0 12px 32px rgba(143, 34, 45, 0.2);
+    }
+
+    /* Блок с примерами стилей озвучки */
+    .styles-box {
+      margin: 18px 0;
+      padding: 16px;
+      border-radius: 16px;
+      background: rgba(14, 11, 17, 0.72);
+      border: 1px solid rgba(217, 78, 93, 0.35);
+    }
+
+    .styles-box-header {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .styles-box-icon {
+      font-size: 18px;
+      line-height: 1.2;
+      flex-shrink: 0;
+    }
+
+    .styles-box-title {
+      font-size: 13px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--crimson-light);
+    }
+
+    .styles-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .styles-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      font-size: 14.5px;
+      color: var(--text-secondary);
+      line-height: 1.5;
+      background: rgba(255, 255, 255, 0.025);
+      padding: 9px 11px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.04);
+    }
+
+    .style-arrow {
+      color: var(--crimson-light);
+      font-size: 12px;
+      line-height: 1.7;
+      flex-shrink: 0;
+    }
+
+    .styles-list strong {
+      color: #ffffff;
+      font-weight: 600;
+    }
+
+    .styles-quote {
+      color: var(--gold-accent);
+      font-style: italic;
+    }
+
+    .styles-callout {
+      margin-top: 13px;
+      padding-top: 11px;
+      border-top: 1px dashed rgba(217, 78, 93, 0.35);
+      font-size: 14px;
+      font-weight: 600;
+      color: #ffffff;
+      text-align: center;
+    }
+
+    /* Заметная плашка про кинохлопушку и съёмку */
+    .clapper-alert {
+      background: linear-gradient(135deg, rgba(122, 28, 36, 0.42), rgba(38, 20, 26, 0.9));
+      border: 1.5px solid var(--crimson-light);
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin: 18px 0 22px;
+    }
+
+    .clapper-alert-title {
+      font-size: 14px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--crimson-light);
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .clapper-alert p {
+      font-size: 14.5px;
+      color: #ffffff;
+      line-height: 1.5;
+    }
+
+    /* Видеоплееры */
+    .video-block {
+      margin-top: 18px;
+    }
+
+    .video-block + .video-block {
+      margin-top: 24px;
+      padding-top: 20px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .video-label {
+      font-size: 14px;
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .dot-gold {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--gold-accent);
+      flex-shrink: 0;
+    }
+
+    .dot-crimson {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--crimson-light);
+      flex-shrink: 0;
+    }
+
+    .player-shell {
+      position: relative;
+      border-radius: 14px;
+      overflow: hidden;
+      background: #000000;
+      border: 1px solid var(--border-subtle);
+    }
+
+    .player-shell--crimson {
+      border-color: rgba(255, 122, 133, 0.4);
+    }
+
+    video {
+      display: block;
+      width: 100%;
+      height: auto;
+      max-height: 65vh;
+      background: #000000;
+    }
+
+    /* Fallback-плеер для предпросмотра без mp4 файлов */
+    .demo-player {
+      display: none;
+      flex-direction: column;
+      justify-content: space-between;
+      aspect-ratio: 16 / 9;
+      padding: 14px;
+      position: relative;
+      user-select: none;
+      background: radial-gradient(circle at top right, #2a2236, #120f17 75%);
+    }
+
+    .demo-player--crimson {
+      background: radial-gradient(circle at top right, #3a1722, #110a0d 75%);
+    }
+
+    .demo-player.is-active {
+      display: flex;
+    }
+
+    .demo-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0.45;
+      pointer-events: none;
+    }
+
+    .demo-top {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .demo-file-tag {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11px;
+      background: rgba(0, 0, 0, 0.72);
+      color: var(--gold-accent);
+      border: 1px solid var(--gold-border);
+      padding: 3px 8px;
+      border-radius: 6px;
+    }
+
+    .demo-file-tag--crimson {
+      color: var(--crimson-light);
+      border-color: rgba(255, 122, 133, 0.35);
+    }
+
+    .demo-status {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+    }
+
+    .demo-center {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      my: auto;
+    }
+
+    .demo-play-btn {
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      border: none;
+      background: var(--gold-accent);
+      color: #141218;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.5);
+      transition: transform 0.15s ease;
+    }
+
+    .demo-play-btn--crimson {
+      background: var(--crimson-main);
+      color: #ffffff;
+      border: 1px solid rgba(255, 122, 133, 0.5);
+    }
+
+    .demo-play-btn:active {
+      transform: scale(0.94);
+    }
+
+    .demo-caption {
+      margin-top: 8px;
+      font-size: 12.5px;
+      font-weight: 500;
+      color: rgba(255, 255, 255, 0.88);
+    }
+
+    .demo-bar {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(0, 0, 0, 0.78);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 8px;
+      padding: 7px 10px;
+    }
+
+    .demo-mini-btn {
+      background: none;
+      border: none;
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      width: 18px;
+    }
+
+    .demo-track {
+      flex: 1;
+      height: 5px;
+      background: rgba(255, 255, 255, 0.2);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .demo-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--gold-accent);
+      transition: width 0.1s linear;
+    }
+
+    .demo-fill--crimson {
+      background: var(--crimson-light);
+    }
+
+    .demo-time {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    /* Кнопки полноэкранного режима */
+    .btn-fullscreen {
+      margin-top: 10px;
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: 12px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-card-inner);
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      cursor: pointer;
+      transition: background-color 0.15s ease, transform 0.1s ease;
+    }
+
+    .btn-fullscreen:hover {
+      background: #231f2c;
+    }
+
+    .btn-fullscreen:active {
+      transform: scale(0.99);
+    }
+
+    .btn-fullscreen--crimson {
+      background: var(--crimson-main);
+      border-color: rgba(255, 122, 133, 0.4);
+      color: #ffffff;
+      box-shadow: 0 6px 18px rgba(122, 28, 36, 0.35);
+    }
+
+    .btn-fullscreen--crimson:hover {
+      background: var(--crimson-hover);
+    }
+
+    /* Творческое №2 (Афиша) */
+    .poster-text {
+      font-size: 15px;
+      color: var(--text-secondary);
+      margin-bottom: 12px;
+    }
+
+    .poster-text:last-child {
+      margin-bottom: 0;
+    }
+
+    .poster-text strong {
+      color: #ffffff;
+      font-weight: 600;
+    }
+
+    .poster-tip {
+      background: var(--bg-card-inner);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 14px;
+      color: var(--gold-accent);
+      font-weight: 500;
+      margin-top: 14px;
+    }
+
+    /* Подвал */
+    footer {
+      text-align: center;
+      padding-top: 20px;
+      border-top: 1px solid var(--border-subtle);
+      color: var(--text-muted);
+      font-size: 13.5px;
+      line-height: 1.5;
+    }
+
+    footer strong {
+      color: var(--text-secondary);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <!-- 1. Шапка и вводное приветствие локации -->
+    <header>
+      <div class="badge">
+        <span>🎬</span>
+        <span>Локация квеста • Смоленск</span>
+      </div>
+
+      <h1>Кинотеатр «Современник»</h1>
+      <p class="subtitle">«Через годы — в одном зале»</p>
+
+      <div class="intro-box">
+        <p>
+          Добро пожаловать в «Современник» — легендарную точку на культурной карте Смоленска! Десятилетиями в этом зале гас свет, вспыхивал луч кинопроектора, а разные поколения смолян вместе смеялись, замирали от восторга и влюблялись в большой экран. Да и сам наш древний город с его крепостной стеной и уютными улочками не раз становился настоящей съёмочной площадкой для большого кино.
+        </p>
+        <p>
+          Сегодня вы не просто зрители в креслах — вы выходите на площадку сами!
+        </p>
+        <p class="intro-highlight">
+          <strong>Особенность нашей локации:</strong> мы ломаем привычный шаблон квеста — вместо стандартной схемы вас ждёт <strong>1 интеллектуальное</strong> и сразу <strong>2 полноценных творческих испытания</strong> из мира кино и литературы.
+        </p>
+      </div>
+    </header>
+
+    <!-- 2. Блок 1 — Интеллектуальное задание: Книга в кадре -->
+    <section class="card">
+      <div class="card-header">
+        <h2 class="card-title">
+          <span>📚</span>
+          <span>Интеллектуальное задание: «Книга в кадре»</span>
+        </h2>
+        <span class="tag-pill">Кино и литература</span>
+      </div>
+
+      <div class="story-bridge">
+        <div class="story-bridge-label">От страницы к экрану</div>
+        Почти любой культовый фильм начинается с шелеста страниц — романа или повести, из которых вырос экранный мир. В киноиндустрии художники-постановщики и реквизиторы месяцами выверяют каждую мелочь в кадре, но сегодня книги-первоисточники решили напомнить, кто здесь был первым, и буквально заняли место знаменитых кинопредметов.
+      </div>
+
+      <ol class="steps">
+        <li>
+          <span class="step-num">1</span>
+          <div>
+            Возьмите из конверта команды <strong>10 кадров</strong> из известных экранизаций разных лет.
+          </div>
+        </li>
+        <li>
+          <span class="step-num">2</span>
+          <div>
+            Внимательно присмотритесь: на каждом кадре <strong>один важный предмет или деталь заменены на саму книгу-первоисточник</strong>.
+          </div>
+        </li>
+        <li>
+          <span class="step-num">3</span>
+          <div>
+            Впишите в приложенный бланк, какие именно вещи или детали спрятались под обложками, и <span class="accent-gold">сдайте заполненный бланк кураторам точки</span>.
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <!-- 3. Блок 2 — Творческое задание №1: Магия тон-студии -->
+    <section class="card card--vampire">
+      <div class="card-header">
+        <h2 class="card-title">
+          <span>🦇</span>
+          <span>Творческое задание №1: «Магия тон-студии: озвучка по-смоленски»</span>
+        </h2>
+        <span class="tag-pill tag-pill--crimson">Смоленск • Тон-студия</span>
+      </div>
+
+      <!-- Живая связка про Смоленск, сериал и работу тон-студии -->
+      <div class="story-bridge story-bridge--crimson">
+        <div class="story-bridge-label story-bridge-label--crimson">Смоленск в кадре и магия закадрового голоса</div>
+        Большое кино рождается не только в столичных павильонах — смоленские улочки и характер подарили стране один из самых тёплых и острых сериалов, «Вампиры средней полосы», где древние кровопийцы решают семейные и городские дела по соседству с нами. А в киноиндустрии половина волшебства происходит уже после съёмок — в тон-студии, где актёры озвучивания через закадровую озвучку задают сцене характер, комедию, саспенс и живую душу.
+      </div>
+
+      <!-- Суть задания -->
+      <ol class="steps">
+        <li>
+          <span class="step-num step-num--crimson">1</span>
+          <div>
+            Посмотрите <strong>Видео №1</strong> ниже — оригинальный отрывок со звуком, чтобы поймать ритм сцены, паузы и мимику героев.
+          </div>
+        </li>
+        <li>
+          <span class="step-num step-num--crimson">2</span>
+          <div>
+            Включите <strong>Видео №2</strong> (тот же отрывок, но без звука) и запишите на телефон собственную <strong>закадровую озвучку</strong>. Повторять реплики слово в слово не нужно — обыграйте сцену по-своему, приветствуется смелый креатив и импровизация!
+          </div>
+        </li>
+      </ol>
+
+      <!-- Примеры стилей озвучки -->
+      <div class="styles-box">
+        <div class="styles-box-header">
+          <span class="styles-box-icon">🎙️</span>
+          <div class="styles-box-title">Примеры стилей озвучки</div>
+        </div>
+        <ul class="styles-list">
+          <li>
+            <span class="style-arrow">►</span>
+            <div>
+              <strong>Спортивный репортаж</strong> <span class="styles-quote">(«Посмотрите, как он поднимает бокал! Как смотрит на соперника!...»)</span>
+            </div>
+          </li>
+          <li>
+            <span class="style-arrow">►</span>
+            <div>
+              <strong>Диалог двух сомелье</strong> <span class="styles-quote">(«— Нотки железа... урожай 1987 года, донор спортсмен?»)</span>
+            </div>
+          </li>
+          <li>
+            <span class="style-arrow">►</span>
+            <div>
+              <strong>ЗОЖ-вампиры</strong> <span class="styles-quote">(«— Я перешёл на кровь спортсменов. Говорят, пилатес снижает уровень холестерина...»)</span>
+            </div>
+          </li>
+          <li>
+            <span class="style-arrow">►</span>
+            <div>
+              <strong>Совещание в офисе с недовольным боссом и горящими сроками</strong>
+            </div>
+          </li>
+          <li>
+            <span class="style-arrow">►</span>
+            <div>
+              <strong>Реклама загадочной красной жидкости</strong>
+            </div>
+          </li>
+          <li>
+            <span class="style-arrow">►</span>
+            <div>
+              <strong>Пиратская одноголосая озвучка 90-х</strong> (с зажатым носом)
+            </div>
+          </li>
+        </ul>
+        <div class="styles-callout">
+          Вы можете использовать один из примеров или озвучить в своём стиле!
+        </div>
+      </div>
+
+      <!-- Обязательное условие про кинохлопушку -->
+      <div class="clapper-alert">
+        <div class="clapper-alert-title">
+          <span>🎬</span>
+          <span>Обязательный дубль: кинохлопушка</span>
+        </div>
+        <p>
+          Перед съёмкой <strong>возьмите у кураторов точки настоящую кинохлопушку и громко хлопните ей в кадре перед началом сцены!</strong> Снимать самих себя необязательно — достаточно развернуть Видео №2 на весь экран первого телефона и снять его на камеру второго телефона под вашу живую озвучку.
+        </p>
+      </div>
+
+      <!-- Плеер 1: Оригинал со звуком -->
+      <div class="video-block">
+        <div class="video-label">
+          <span class="dot-gold"></span>
+          <span>Видео №1: Оригинал со звуком</span>
+        </div>
+
+        <div class="player-shell">
+          <video
+            id="vid1"
+            controls
+            playsinline
+            preload="metadata"
+            onerror="enableFallbackPlayer(1)"
+          >
+            <source src="video_1.mp4" type="video/mp4" onerror="enableFallbackPlayer(1)">
+            Ваш браузер не поддерживает воспроизведение видео.
+          </video>
+
+          <!-- Fallback-плеер для предпросмотра без локального файла -->
+          <div id="demo1" class="demo-player">
+            <canvas id="canvas1" class="demo-canvas"></canvas>
+            <div class="demo-top">
+              <span class="demo-file-tag">video_1.mp4 • Со звуком</span>
+              <span id="status1" class="demo-status">Пауза</span>
+            </div>
+            <div class="demo-center">
+              <button type="button" class="demo-play-btn" onclick="toggleDemo(1)" aria-label="Воспроизвести или поставить на паузу">
+                <svg id="playIcon1" width="22" height="22" viewBox="0 0 24 24" fill="currentColor" style="margin-left:2px;"><path d="M8 5v14l11-7z"/></svg>
+                <svg id="pauseIcon1" class="hidden" width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
+              </button>
+              <div id="caption1" class="demo-caption">Предпросмотр оригинала со звуком</div>
+            </div>
+            <div class="demo-bar">
+              <button type="button" id="barBtn1" class="demo-mini-btn" onclick="toggleDemo(1)">▶</button>
+              <div class="demo-track">
+                <div id="fill1" class="demo-fill"></div>
+              </div>
+              <span id="time1" class="demo-time">00:00 / 00:32</span>
+            </div>
+          </div>
+        </div>
+
+        <button type="button" class="btn-fullscreen" onclick="enterVideoFullscreen(1)">
+          <span>⛶</span>
+          <span>Развернуть на весь экран</span>
+        </button>
+      </div>
+
+      <!-- Плеер 2: Немой отрывок для озвучки -->
+      <div class="video-block">
+        <div class="video-label" style="color: var(--crimson-light);">
+          <span class="dot-crimson"></span>
+          <span>Видео №2: Немой отрывок для озвучки</span>
+        </div>
+
+        <div class="player-shell player-shell--crimson">
+          <video
+            id="vid2"
+            controls
+            playsinline
+            preload="metadata"
+            onerror="enableFallbackPlayer(2)"
+          >
+            <source src="video_2.mp4" type="video/mp4" onerror="enableFallbackPlayer(2)">
+            Ваш браузер не поддерживает воспроизведение видео.
+          </video>
+
+          <!-- Fallback-плеер для предпросмотра без локального файла -->
+          <div id="demo2" class="demo-player demo-player--crimson">
+            <canvas id="canvas2" class="demo-canvas"></canvas>
+            <div class="demo-top">
+              <span class="demo-file-tag demo-file-tag--crimson">video_2.mp4 • Без звука</span>
+              <span id="status2" class="demo-status">Пауза</span>
+            </div>
+            <div class="demo-center">
+              <button type="button" class="demo-play-btn demo-play-btn--crimson" onclick="toggleDemo(2)" aria-label="Воспроизвести или поставить на паузу">
+                <svg id="playIcon2" width="22" height="22" viewBox="0 0 24 24" fill="currentColor" style="margin-left:2px;"><path d="M8 5v14l11-7z"/></svg>
+                <svg id="pauseIcon2" class="hidden" width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
+              </button>
+              <div id="caption2" class="demo-caption">Немой отрывок для вашей озвучки</div>
+            </div>
+            <div class="demo-bar">
+              <button type="button" id="barBtn2" class="demo-mini-btn" onclick="toggleDemo(2)">▶</button>
+              <div class="demo-track">
+                <div id="fill2" class="demo-fill demo-fill--crimson"></div>
+              </div>
+              <span id="time2" class="demo-time">00:00 / 00:32</span>
+            </div>
+          </div>
+        </div>
+
+        <button type="button" class="btn-fullscreen btn-fullscreen--crimson" onclick="enterVideoFullscreen(2)">
+          <span>⛶</span>
+          <span>Развернуть Видео №2 на весь экран</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- 4. Блок 3 — Творческое задание №2: Премьера на афише -->
+    <section class="card">
+      <div class="card-header">
+        <h2 class="card-title">
+          <span>🎨</span>
+          <span>Творческое задание №2: «Премьера на афише»</span>
+        </h2>
+        <span class="tag-pill">Киноафиша • Книги</span>
+      </div>
+
+      <div class="story-bridge">
+        <div class="story-bridge-label">Искусство первого впечатления</div>
+        Даже самый гениальный роман или блокбастер рискует остаться незамеченным, если зритель не остановится у входа в кинозал. В киноиндустрии афиша — главный визуальный крючок: у неё есть всего пара секунд, чтобы передать жанр, настроение и интригу, не раскрывая спойлеров. Здесь литературная игра слов встречается с искусством киноплаката.
+      </div>
+
+      <ol class="steps">
+        <li>
+          <span class="step-num">1</span>
+          <div>
+            Подойдите к кураторам и <strong>выберите одну пустую заготовку киноафиши</strong> с уже вписанным оригинальным названием будущего фильма (в каждом названии зашифрована книжно-читательская игра смыслов).
+          </div>
+        </li>
+        <li>
+          <span class="step-num">2</span>
+          <div>
+            <strong>Придумайте и нарисуйте постер к этой будущей киноленте</strong>, отталкиваясь от выбранного названия и его настроения. Художественное образование не требуется — важны смелая идея, композиция и атмосфера!
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <!-- 5. Футер -->
+    <footer>
+      Удачи на съёмочной площадке! Не забудьте <strong>сдать заполненный бланк и готовую киноафишу</strong>, вернуть кинохлопушку и <strong>отправить записанный ролик с озвучкой кураторам квеста</strong>.
+    </footer>
+
+  </div>
+
+  <script>
+    const demoState = {
+      1: { active: false, playing: false, current: 0, total: 32, timer: null },
+      2: { active: false, playing: false, current: 0, total: 32, timer: null }
+    };
+
+    // Полноэкранный режим для Android (requestFullscreen) и iOS Safari (webkitEnterFullscreen)
+    function enterVideoFullscreen(id) {
+      const state = demoState[id];
+      const videoEl = document.getElementById('vid' + id);
+      const demoEl = document.getElementById('demo' + id);
+
+      if (state.active && demoEl) {
+        if (demoEl.requestFullscreen) {
+          demoEl.requestFullscreen().catch(() => {});
+        } else if (demoEl.webkitRequestFullscreen) {
+          demoEl.webkitRequestFullscreen();
+        }
+        return;
+      }
+
+      if (!videoEl) return;
+
+      if (videoEl.requestFullscreen) {
+        videoEl.requestFullscreen().catch(() => {
+          if (videoEl.webkitEnterFullscreen) videoEl.webkitEnterFullscreen();
+        });
+      } else if (videoEl.webkitEnterFullscreen) {
+        videoEl.webkitEnterFullscreen();
+      } else if (videoEl.webkitRequestFullscreen) {
+        videoEl.webkitRequestFullscreen();
+      }
+    }
+
+    // Включение fallback-плеера в предпросмотре, если mp4-файлы ещё не лежат рядом
+    function enableFallbackPlayer(id) {
+      if (demoState[id].active) return;
+      demoState[id].active = true;
+
+      const videoEl = document.getElementById('vid' + id);
+      const demoEl = document.getElementById('demo' + id);
+
+      if (videoEl && demoEl) {
+        videoEl.classList.add('hidden');
+        demoEl.classList.add('is-active');
+        startCanvasParticles(id);
+      }
+    }
+
+    window.addEventListener('load', () => {
+      [1, 2].forEach((id) => {
+        const v = document.getElementById('vid' + id);
+        if (v && v.networkState === HTMLMediaElement.NETWORK_NO_SOURCE) {
+          enableFallbackPlayer(id);
+        }
+      });
+    });
+
+    function toggleDemo(id) {
+      const st = demoState[id];
+      st.playing = !st.playing;
+
+      const playIcon = document.getElementById('playIcon' + id);
+      const pauseIcon = document.getElementById('pauseIcon' + id);
+      const barBtn = document.getElementById('barBtn' + id);
+      const status = document.getElementById('status' + id);
+      const caption = document.getElementById('caption' + id);
+
+      if (st.playing) {
+        playIcon.classList.add('hidden');
+        pauseIcon.classList.remove('hidden');
+        barBtn.textContent = '❚❚';
+        status.textContent = 'Идёт запись/показ';
+        caption.textContent = id === 1
+          ? 'Воспроизводится оригинал со звуком...'
+          : 'Идёт немая сцена — озвучивайте!';
+
+        st.timer = setInterval(() => {
+          st.current += 0.1;
+          if (st.current >= st.total) {
+            st.current = 0;
+            toggleDemo(id);
+            return;
+          }
+          renderDemoProgress(id);
+        }, 100);
+      } else {
+        playIcon.classList.remove('hidden');
+        pauseIcon.classList.add('hidden');
+        barBtn.textContent = '▶';
+        status.textContent = 'Пауза';
+        caption.textContent = 'На паузе';
+        clearInterval(st.timer);
+      }
+    }
+
+    function renderDemoProgress(id) {
+      const st = demoState[id];
+      const pct = (st.current / st.total) * 100;
+      document.getElementById('fill' + id).style.width = pct + '%';
+
+      const fmt = (s) => {
+        const mins = String(Math.floor(s / 60)).padStart(2, '0');
+        const secs = String(Math.floor(s % 60)).padStart(2, '0');
+        return mins + ':' + secs;
+      };
+      document.getElementById('time' + id).textContent = fmt(st.current) + ' / ' + fmt(st.total);
+    }
+
+    function startCanvasParticles(id) {
+      const canvas = document.getElementById('canvas' + id);
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+
+      function resizeCanvas() {
+        canvas.width = canvas.offsetWidth || 320;
+        canvas.height = canvas.offsetHeight || 180;
+      }
+      resizeCanvas();
+      window.addEventListener('resize', resizeCanvas);
+
+      const dots = Array.from({ length: 18 }, () => ({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        r: Math.random() * 2.2 + 1,
+        vx: (Math.random() - 0.5) * 0.5,
+        vy: (Math.random() - 0.5) * 0.5
+      }));
+
+      function frame() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        ctx.fillStyle = id === 1 ? '#e6b87d' : '#ff7a85';
+
+        dots.forEach((d) => {
+          const speed = demoState[id].playing ? 2.8 : 0.35;
+          d.x += d.vx * speed;
+          d.y += d.vy * speed;
+
+          if (d.x < 0) d.x = canvas.width;
+          if (d.x > canvas.width) d.x = 0;
+          if (d.y < 0) d.y = canvas.height;
+          if (d.y > canvas.height) d.y = 0;
+
+          ctx.beginPath();
+          ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
+          ctx.fill();
+        });
+
+        requestAnimationFrame(frame);
+      }
+      frame();
+    }
+  </script>
+</body>
+</html>
